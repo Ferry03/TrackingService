@@ -22,4 +22,12 @@ public class TrackingController {
     public ResponseEntity<TrackingRecordResponseDTO> createTrackingRecord(@RequestBody TrackingRecordRequestDTO request) {
         return ResponseEntity.ok(service.createTrackingRecord(request));
     }
+
+    @GetMapping("/{packageId}")
+    @Operation(summary = "Récupérer un enregistrement de suivi")
+    @ApiResponse(responseCode = "200", description = "Enregistrement récupéré")
+    @ApiResponse(responseCode = "404", description = "Enregistrement non trouvé")
+    public ResponseEntity<TrackingRecordResponseDTO> getTrackingRecord(@PathVariable String packageId) {
+        return ResponseEntity.ok(service.getTrackingRecord(packageId));
+    }
 }

@@ -23,4 +23,10 @@ public class TrackingService {
                 .map(mapper::toDto)
                 .orElseThrow(() -> new RuntimeException("Tracking record not found"));
     }
+
+    public TrackingRecordResponseDTO getTrackingRecord(String packageId) {
+        return repository.findById(packageId)
+                .map(mapper::toDto)
+                .orElseThrow(() -> new RuntimeException("Tracking record not found"));
+    }
 }
