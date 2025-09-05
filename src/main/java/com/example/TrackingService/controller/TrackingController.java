@@ -6,7 +6,6 @@ import com.example.TrackingService.dto.TrackingRecordResponseDTO;
 import com.example.TrackingService.service.TrackingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +19,7 @@ public class TrackingController {
     @PostMapping
     @Operation(summary = "Créer un enregistrement de suivi")
     @ApiResponse(responseCode = "200", description = "Enregistrement créé")
-    public ResponseEntity<TrackingRecordResponseDTO> createTrackingRecord(@RequestBody @Valid TrackingRecordRequestDTO request) {
+    public ResponseEntity<TrackingRecordResponseDTO> createTrackingRecord(@RequestBody TrackingRecordRequestDTO request) {
         return ResponseEntity.ok(service.createTrackingRecord(request));
     }
 }
