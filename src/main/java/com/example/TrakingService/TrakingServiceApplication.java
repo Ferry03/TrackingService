@@ -1,0 +1,13 @@
+package com.example.TrakingService;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class TrakingServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(TrakingServiceApplication.class, args);
+	}
+
+}
